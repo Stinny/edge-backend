@@ -4,15 +4,14 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon server.js",
-    "add-user": "node scripts/addUser.js"
+    "start": "nodemon server.js"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
     "chalk": "^5.3.0",
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
     "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.1.0",
     "mongoose": "^8.8.1"
   },
   "devDependencies": {

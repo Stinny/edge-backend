@@ -3,7 +3,6 @@ import chalk from 'chalk';
 import dotenv from 'dotenv';
 import connectToDB from './db.js';
 import helloRoutes from './routes/hello.js';
-import authRoutes from './routes/auth.js';
 import siteRoutes from './routes/sites.js';
 import noteRoutes from './routes/notes.js';
 dotenv.config();
@@ -36,7 +35,6 @@ app.all('*', function (req, res, next) {
 });
 
 app.use('/api/hello', helloRoutes);
-app.use('/api/auth', authRoutes);
 app.use('/api/sites', siteRoutes);
 app.use('/api/notes', noteRoutes);
 

@@ -1,5 +1,4 @@
 import Note from '../models/Note.js';
-import User from '../models/User.js';
 
 const getForSite = async (req, res) => {
   try {
@@ -12,14 +11,11 @@ const getForSite = async (req, res) => {
 
 const create = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select('name');
-    if (!user) return res.status(404).json('User not found');
-
     const note = new Note({
       siteId:     req.body.siteId,
       content:    req.body.content,
-      authorId:   req.user.id,
-      authorName: user.name || 'Unknown',
+      authorId:   req.user.oid,
+      authorName: req.user.name,
     });
     const saved = await note.save();
     return res.status(201).json(saved);

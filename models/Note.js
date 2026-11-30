@@ -4,7 +4,7 @@ const NoteSchema = new mongoose.Schema(
   {
     siteId:     { type: mongoose.Schema.Types.ObjectId, ref: 'Site', required: true },
     content:    { type: String, required: true },
-    authorId:   { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: false },
+    authorId:   { type: String, required: false },
     authorName: { type: String, required: true },
   },
   { timestamps: true }
