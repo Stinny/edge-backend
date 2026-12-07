@@ -1,4 +1,5 @@
 import Site from '../models/Site.js';
+import Note from '../models/Note.js';
 
 const getAll = async (req, res) => {
   try {
@@ -43,6 +44,7 @@ const remove = async (req, res) => {
   try {
     const site = await Site.findByIdAndDelete(req.params.id);
     if (!site) return res.status(404).json('Site not found');
+    await Note.deleteMany({ siteId: req.params.id });
     return res.json('Site deleted');
   } catch (err) {
     return res.status(500).json('Server error');

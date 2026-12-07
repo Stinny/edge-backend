@@ -5,6 +5,7 @@ import connectToDB from './db.js';
 import helloRoutes from './routes/hello.js';
 import siteRoutes from './routes/sites.js';
 import noteRoutes from './routes/notes.js';
+import favoriteRoutes from './routes/favorites.js';
 dotenv.config();
 
 const app = express();
@@ -37,6 +38,7 @@ app.all('*', function (req, res, next) {
 app.use('/api/hello', helloRoutes);
 app.use('/api/sites', siteRoutes);
 app.use('/api/notes', noteRoutes);
+app.use('/api/favorites', favoriteRoutes);
 
 app.get('/', (req, res) => {
   res.send('You are lost ;)');
